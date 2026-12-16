@@ -27,3 +27,16 @@ Run the notebooks from the repository root. The full workflow uses external mode
 BioBERT, ClinicalBERT, BioLinkBERT, and the weighted ensemble each achieved **0.98 accuracy** on the same 50-example split. PubMedBERT achieved **0.90**. The small, balanced sample limits what these scores establish about generalization to different sources and topic mixes.
 
 ![Saved model comparison for phase 11](outputs/plots/phase11_model_comparison.png)
+
+## How the evaluation works
+
+```mermaid
+flowchart LR
+  A["246 versioned abstracts"] --> B["Stratified train and test split"]
+  B --> C["TF-IDF + logistic regression"]
+  B --> D["Biomedical transformers"]
+  C --> E["50-abstract held-out evaluation"]
+  D --> E
+```
+
+A text classifier can help someone triage a collection of research abstracts before reading them in full. This repository measures that workflow against a small, labeled snapshot. The fixed split and baseline make the reported result reproducible.
