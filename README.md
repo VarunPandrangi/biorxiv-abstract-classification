@@ -1,5 +1,7 @@
 # bioRxiv Abstract Classification
 
+[Workflow overview](#workflow-overview) · [Quick check](#quick-check) · [Screens and results](#screens-and-results)
+
 An NLP study comparing classical and biomedical transformer models on a balanced collection of 246 research abstracts. The code works with text, and the experiments evaluate subject categories assigned to abstracts.
 
 ## Reproduce the baseline
@@ -40,3 +42,29 @@ flowchart LR
 ```
 
 A text classifier can help someone triage a collection of research abstracts before reading them in full. This repository measures that workflow against a small, labeled snapshot. The fixed split and baseline make the reported result reproducible.
+
+## Workflow overview
+
+![Abstract classifier evaluation](docs/workflow.svg)
+
+1. Read labeled abstracts.
+2. Split the records.
+3. Fit the baseline.
+4. Report held-out scores.
+
+## Quick check
+
+1. Run the baseline with the bundled data.
+2. Read the held-out score.
+3. Open the per-class results.
+4. Check the error analysis to see where model performance differs.
+
+**Expected result.** The baseline prints scores for the held-out records. The saved figures show results from earlier experiments.
+
+**If the check fails.** Use the bundled data and the documented baseline command when you compare a new run with the baseline.
+
+## Screens and results
+
+![Saved per-class evaluation](outputs/plots/phase11_per_class_performance.png)
+
+![Saved classification error analysis](outputs/plots/error_analysis_dashboard.png)
