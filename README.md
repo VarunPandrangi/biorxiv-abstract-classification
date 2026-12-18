@@ -1,6 +1,6 @@
 # bioRxiv Abstract Classification
 
-[Workflow overview](#workflow-overview) · [Quick check](#quick-check) · [Screens and results](#screens-and-results)
+[Workflow overview](#workflow-overview) · [Quick check](#quick-check)
 
 An NLP study comparing classical and biomedical transformer models on a balanced collection of 246 research abstracts. The code works with text, and the experiments evaluate subject categories assigned to abstracts.
 
@@ -28,7 +28,9 @@ Run the notebooks from the repository root. The full workflow uses external mode
 
 BioBERT, ClinicalBERT, BioLinkBERT, and the weighted ensemble each achieved **0.98 accuracy** on the same 50-example split. PubMedBERT achieved **0.90**. The small, balanced sample limits what these scores establish about generalization to different sources and topic mixes.
 
-![Saved model comparison for phase 11](outputs/plots/phase11_model_comparison.png)
+![Compare the saved phase 11 model scores.](outputs/plots/phase11_model_comparison.png)
+
+![Review the saved scores for each class.](outputs/plots/phase11_per_class_performance.png)
 
 ## How the evaluation works
 
@@ -42,6 +44,10 @@ flowchart LR
 ```
 
 A text classifier can help someone triage a collection of research abstracts before reading them in full. This repository measures that workflow against a small, labeled snapshot. The fixed split and baseline make the reported result reproducible.
+
+The baseline removes blank rows and normalizes whitespace before it splits the corpus. It keeps one copy of each abstract. If identical abstracts have different labels, the command stops so you can resolve the labels.
+
+![Inspect the saved error analysis and class-level results.](outputs/plots/error_analysis_dashboard.png)
 
 ## Workflow overview
 
@@ -62,9 +68,3 @@ A text classifier can help someone triage a collection of research abstracts bef
 **Expected result.** The baseline prints scores for the held-out records. The saved figures show results from earlier experiments.
 
 **If the check fails.** Use the bundled data and the documented baseline command when you compare a new run with the baseline.
-
-## Screens and results
-
-![Saved per-class evaluation](outputs/plots/phase11_per_class_performance.png)
-
-![Saved classification error analysis](outputs/plots/error_analysis_dashboard.png)

@@ -19,6 +19,12 @@ def main():
     parser.add_argument("--data", type=Path, default=SNAPSHOT)
     args = parser.parse_args()
     data = pd.read_csv(args.data, usecols=["abstract_preprocessed", "disease_label"])
+    data = data.dropna().copy()
+    data["abstract_preprocessed"] = data["abstract_preprocessed"].str.split().str.join(" ")
+    data = data.loc[data["abstract_preprocessed"].ne("")]
+    if data.groupby("abstract_preprocessed")["disease_label"].nunique().gt(1).any():
+        parser.error("Identical abstracts have conflicting labels. Resolve the labels before splitting the data.")
+    data = data.drop_duplicates("abstract_preprocessed")
     split = train_test_split(
         data["abstract_preprocessed"].fillna(""), data["disease_label"],
         test_size=0.2, random_state=42, stratify=data["disease_label"],
