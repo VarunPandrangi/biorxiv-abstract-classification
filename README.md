@@ -23,8 +23,18 @@ Run `python run_baseline.py --compare` for the [five-fold comparison](comparison
 | --- | ---: | ---: |
 | Word TF-IDF and logistic regression | 238 | 0.96747 |
 | Word and character TF-IDF with a linear SVM | 239 | 0.97159 |
+| Binary word and bigram counts with a log-ratio SVM | **243** | **0.98785** |
+| Log-ratio SVM after removing search terms | 235 | 0.95523 |
+| Separate title and abstract features with a linear SVM | 236 | 0.95937 |
+| Title and abstract model after removing search terms | 230 | 0.93495 |
 
-The difference is one abstract. This sample is too small to establish a reliable advantage. Check the misclassified examples in the report. Record numbers start at 1 after the CSV header. These scores use a different evaluation protocol from the 50-example holdout.
+The log-ratio model learns how often a term occurs in one class relative to the other classes. It smooths both counts and gives each term one vote per paper. It fits one linear classifier per label. The title model adds a separate vocabulary for titles and did worse on this snapshot.
+
+**Check for collection bias.** The collection keyword matches the label on every record. The models exclude that column. Removing COVID, COVID-19, COVID19, dengue and tuberculosis from the text before fitting and scoring cost the log-ratio model eight correct predictions. Related terms and abbreviations remain. The study measures agreement with collection labels. It cannot establish clinical accuracy.
+
+Use `python run_baseline.py --predict "dengue virus infection mosquito vector"` to classify preprocessed text with all 246 training records. The output shows decision margins. They are not probabilities. Run `python -m unittest test_baseline` to check vocabulary isolation and masking.
+
+This sample is too small to establish a reliable advantage. Check the misclassified examples in the report. Record numbers start at 1 after the CSV header. These scores use a different evaluation protocol from the 50-example holdout.
 
 ## Explore the experiments
 
