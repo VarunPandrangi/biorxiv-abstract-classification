@@ -13,6 +13,8 @@ python -m pip install -r requirements-baseline.txt
 python run_baseline.py
 ```
 
+The baseline classified 49 of 50 test abstracts correctly. Macro F1 was 0.9804. Check the support and recall for each label in the JSON report. Each label has only 16 or 17 test examples. The script normalizes case and spacing before it checks for duplicates and conflicting labels.
+
 ## Explore the experiments
 
 | Artifact | Contents |
