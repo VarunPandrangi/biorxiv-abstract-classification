@@ -6,17 +6,45 @@ from pathlib import Path
 
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.svm import LinearSVC
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, f1_score, matthews_corrcoef
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
+from sklearn.pipeline import make_pipeline, make_union
 
 SNAPSHOT = Path(__file__).resolve().parent / "outputs/data/biorxiv_abstracts_preprocessed_20251021_135657.csv"
+
+
+def compare_models(baseline, text, labels):
+    candidate = make_pipeline(
+        make_union(
+            TfidfVectorizer(max_features=5000, ngram_range=(1, 2), min_df=2, sublinear_tf=True),
+            TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2,
+                            max_features=20000, sublinear_tf=True),
+        ),
+        LinearSVC(class_weight="balanced", dual=True, random_state=42),
+    )
+    folds = min(5, int(labels.value_counts().min()))
+    splitter = StratifiedKFold(n_splits=folds, shuffle=True, random_state=42)
+    results = {"folds": folds, "examples": len(text)}
+    for name, model in (("word_logistic", baseline), ("word_character_svm", candidate)):
+        # The whole pipeline must be fit inside each fold, including IDF weights.
+        predicted = cross_val_predict(model, text, labels, cv=splitter)
+        results[name] = {
+            "correct": int((predicted == labels).sum()),
+            "macro_f1": round(float(f1_score(labels, predicted, average="macro")), 5),
+            "errors": [
+                {"csv_record": int(index) + 1, "expected": truth, "predicted": guess}
+                for index, truth, guess in zip(text.index, labels, predicted) if truth != guess
+            ],
+        }
+    return results
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=SNAPSHOT)
+    parser.add_argument("--compare", action="store_true", help="Run matched out-of-fold model evaluation.")
     args = parser.parse_args()
     data = pd.read_csv(args.data, usecols=["abstract_preprocessed", "disease_label"])
     data = data.dropna().copy()
@@ -41,6 +69,9 @@ def main():
         TfidfVectorizer(max_features=5000, ngram_range=(1, 2), min_df=2, max_df=0.8, sublinear_tf=True),
         LogisticRegression(max_iter=1000, random_state=42),
     )
+    if args.compare:
+        print(json.dumps(compare_models(baseline, data["abstract_preprocessed"], data["disease_label"]), indent=2))
+        return
     predictions = baseline.fit(train, train_labels).predict(test)
     report = classification_report(test_labels, predictions, output_dict=True, zero_division=0)
     print(json.dumps({

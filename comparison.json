@@ -1,0 +1,91 @@
+{
+  "folds": 5,
+  "examples": 246,
+  "word_logistic": {
+    "correct": 238,
+    "macro_f1": 0.96747,
+    "errors": [
+      {
+        "csv_record": 1,
+        "expected": "COVID-19",
+        "predicted": "Dengue"
+      },
+      {
+        "csv_record": 4,
+        "expected": "COVID-19",
+        "predicted": "Tuberculosis"
+      },
+      {
+        "csv_record": 6,
+        "expected": "COVID-19",
+        "predicted": "Tuberculosis"
+      },
+      {
+        "csv_record": 92,
+        "expected": "Dengue",
+        "predicted": "COVID-19"
+      },
+      {
+        "csv_record": 94,
+        "expected": "Dengue",
+        "predicted": "COVID-19"
+      },
+      {
+        "csv_record": 122,
+        "expected": "Dengue",
+        "predicted": "COVID-19"
+      },
+      {
+        "csv_record": 131,
+        "expected": "Dengue",
+        "predicted": "Tuberculosis"
+      },
+      {
+        "csv_record": 169,
+        "expected": "Tuberculosis",
+        "predicted": "COVID-19"
+      }
+    ]
+  },
+  "word_character_svm": {
+    "correct": 239,
+    "macro_f1": 0.97159,
+    "errors": [
+      {
+        "csv_record": 4,
+        "expected": "COVID-19",
+        "predicted": "Tuberculosis"
+      },
+      {
+        "csv_record": 6,
+        "expected": "COVID-19",
+        "predicted": "Tuberculosis"
+      },
+      {
+        "csv_record": 92,
+        "expected": "Dengue",
+        "predicted": "COVID-19"
+      },
+      {
+        "csv_record": 94,
+        "expected": "Dengue",
+        "predicted": "COVID-19"
+      },
+      {
+        "csv_record": 122,
+        "expected": "Dengue",
+        "predicted": "COVID-19"
+      },
+      {
+        "csv_record": 131,
+        "expected": "Dengue",
+        "predicted": "Tuberculosis"
+      },
+      {
+        "csv_record": 169,
+        "expected": "Tuberculosis",
+        "predicted": "COVID-19"
+      }
+    ]
+  }
+}

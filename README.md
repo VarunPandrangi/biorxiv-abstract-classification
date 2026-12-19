@@ -15,6 +15,17 @@ python run_baseline.py
 
 The baseline classified 49 of 50 test abstracts correctly. Macro F1 was 0.9804. Check the support and recall for each label in the JSON report. Each label has only 16 or 17 test examples. The script normalizes case and spacing before it checks for duplicates and conflicting labels.
 
+## Cross-validation
+
+Run `python run_baseline.py --compare` for the [five-fold comparison](comparison.json). Each abstract gets one prediction from a model that did not see it during training. The code fits each vocabulary and its weights inside the training fold.
+
+| Method | Correct out of 246 | Macro F1 |
+| --- | ---: | ---: |
+| Word TF-IDF and logistic regression | 238 | 0.96747 |
+| Word and character TF-IDF with a linear SVM | 239 | 0.97159 |
+
+The difference is one abstract. This sample is too small to establish a reliable advantage. Check the misclassified examples in the report. Record numbers start at 1 after the CSV header. These scores use a different evaluation protocol from the 50-example holdout.
+
 ## Explore the experiments
 
 | Artifact | Contents |
